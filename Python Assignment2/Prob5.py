@@ -1,0 +1,22 @@
+#5. Check if a string is a palindrome after removing non-alphanumeric characters and ignoring the case.
+# https://leetcode.com/problems/valid-palindrome/description/
+
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+
+        import re
+
+        s = re.sub("[^a-zA-Z0-9]", "", s).lower()
+
+        start = 0
+        end = len(s) - 1
+
+        while start <= end:
+
+            if s[start] != s[end]:
+                return False
+
+            start += 1
+            end -= 1
+
+        return True
